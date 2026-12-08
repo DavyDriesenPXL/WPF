@@ -40,27 +40,33 @@ namespace Getallenreeks
             resultTextBox.Clear();
             
             bool isValid = int.TryParse(maximumTextBox.Text, out int numberToCalculate) && numberToCalculate > 1 && numberToCalculate < 100;
-            int emptySpaces = (9 - (numberToCalculate % 10));
             
-            if(!isValid)
+            if (!isValid)
             {
-                MessageBox.Show("Geef een geheel getal in tussen 1 en 100","Ongeldige waarde",MessageBoxButton.OK,MessageBoxImage.Stop);
+                MessageBox.Show("Geef een geheel getal in tussen 1 en 100", "Ongeldige waarde", MessageBoxButton.OK, MessageBoxImage.Stop);
+                maximumTextBox.Clear();
+                maximumTextBox.Focus();
             }
-            for (int y = emptySpaces; y > 0; y--)
+            else
             {
-                resultTextBox.Text += "\t";
-            }
+                int emptySpaces = (9 - (numberToCalculate % 10));
 
-            for (int i = numberToCalculate; i >= 1; i--)
-            {
-                
-                if (i % 10 == 0)
+                for (int y = emptySpaces; y > 0; y--)
                 {
-                    resultTextBox.Text += $"{i}\n";
+                    resultTextBox.Text += "\t";
                 }
-                else
+
+                for (int i = numberToCalculate; i >= 1; i--)
                 {
-                    resultTextBox.Text += $"{i}\t";
+
+                    if (i % 10 == 0)
+                    {
+                        resultTextBox.Text += $"{i}\n";
+                    }
+                    else
+                    {
+                        resultTextBox.Text += $"{i}\t";
+                    }
                 }
             }
         }
