@@ -1,0 +1,36 @@
+﻿<Window x:Class="Registratie.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Registratie"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="800" Width="600">
+    <Grid>
+        <Menu Width="600" Height="20" VerticalAlignment="top">
+            <MenuItem Header="Inschrijvingen graduaat programmeren"/>
+        </Menu>
+        <Label Content="Gegevens" FontWeight="Bold" FontSize="20" Width="100" Height="40" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,50,0,0"/>
+        <Label Content="Naam:" Width="100" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,95,0,0"/>
+        <TextBox Name="nameTextBox" Width="200" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,125,0,0"/>
+        <Label Content="Geboortedatum:" Width="100" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,175,0,0"/>
+        <DatePicker Name="birthdayPicker" Width="200" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,205,0,0"/>
+        <Label Content="Geslacht:" Width="100" Height="25" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,258,0,0"/>
+        <RadioButton Name="mRadioButton" GroupName="sexGroup" VerticalAlignment="Top" HorizontalAlignment="Left" Width="40" Height="20" Content="M" Margin="30,288,0,0"/>
+        <RadioButton Name="vRadioButton" GroupName="sexGroup" VerticalAlignment="Top" HorizontalAlignment="Left" Width="40" Height="20" Content="V" Margin="75,288,0,0"/>
+        <RadioButton Name="xRadioButton" GroupName="sexGroup" VerticalAlignment="Top" HorizontalAlignment="Left" Width="40" Height="20" Content="X" Margin="120,288,0,0"/>
+        <Label Content="Huidig diploma:" Width="100" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,324,0,0"/>
+        <CheckBox Name="secundaryCheckBox" Width="210" Height="20" Content="Secundair onderwijs ASO/TSO/BSO" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,354,0,0"/>
+        <CheckBox Name="higherCheckBox" Width="220" Height="20" Content="Hoger onderwijs (bachelor/graduaat)" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30,0,0,0"/>
+        <Label Content="Olods" FontWeight="Bold" FontSize="20" Width="100" Height="40" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="30,429,0,0"/>
+        <Label Content="Studiepunten:" Width="100" Height="30" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,434,0,0"/>
+        <TextBlock Name="creditsTextBlock" Text="0" Width="20" Height="20" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="225,439,0,0"/>
+        <ListBox Name="olodListBox" Width="200" Height="175" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,474,0,0" SelectionMode="Multiple" SelectionChanged="olodListBox_SelectionChanged" />
+        <Button Name="addButton" Content="Inschrijven" Width="100" Height="35" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="40,665,0,0" Click="addButton_Click"/>
+        <Label Content="Student" FontWeight="Bold" FontSize="20" Width="100" Height="40" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,50,0,0"/>
+        <ComboBox Name="studentComboBox" Width="200" Height="24" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,58,45,0" SelectionChanged="studentComboBox_SelectionChanged"/>
+        <TextBlock Name="studentTextBlock" VerticalAlignment="Top" HorizontalAlignment="Right" Width="200" Height="352" Background="LightGray" Margin="0,107,45,0" TextWrapping="Wrap"/>
+        <Button Name="deleteButton" Content="Verwijderen" Width="100" Height="35" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="455,474,0,0" Click="deleteButton_Click"/>
+    </Grid>
+</Window>
