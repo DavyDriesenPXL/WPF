@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="author" content="Graduaat programmeren">
+<link rel="icon" type="image/png" href="https://pxl-grpro.github.io/cs-essentials/Theme/logo_pxl_bol.png">
+<title>C# Essentials</title>
+<link rel="stylesheet" href="./pxl-digital-theme.css">
+<link rel="stylesheet" href="./font-awesome.min.css">
+<link rel="stylesheet" href="./github.min.css">
+<script src="./clipboard.min.js.download"></script>
+<link rel="stylesheet" href="./decision-flow.css">
+<script src="./decision-flow.js.download"></script>
+<style>
+    .listingblock:hover .clipboard {
+        display: block;
+    }
+
+    .clipboard {
+        display: none;
+        border: 0;
+        font-size: .75em;
+        text-transform: uppercase;
+        font-weight: 500;
+        padding: 6px;
+        color: #999;
+        position: absolute;
+        top: .425rem;
+        right: .5rem;
+        background: transparent;
+    }
+
+    code + .clipboard {
+        top: 2rem !important;
+    }
+
+    .clipboard:hover, .clipboard:focus, .clipboard:active {
+        outline: 0;
+        background-color: #eee9e6;
+    }
+</style>
+<script>
+    window.onload = function() {
+        var pre = document.getElementsByTagName('pre');
+        for (var i = 0; i < pre.length; i++) {
+            var b = document.createElement('button');
+            b.className = 'clipboard';
+            b.textContent = 'Copy';
+            if (pre[i].childNodes.length === 1 && pre[i].childNodes[0].nodeType === 3) {
+                var div = document.createElement('div');
+                div.textContent = pre[i].textContent;
+                pre[i].textContent = '';
+                pre[i].appendChild(div);
+            }
+            pre[i].appendChild(b);
+        }
+        var clipboard = new ClipboardJS('.clipboard', {
+           target: function(b) {
+                var p = b.parentNode;
+                if (p.className.includes("highlight")) {
+                    var elems = p.getElementsByTagName("code");
+                    if (elems.length > 0)
+                        return elems[0];
+                }
+                return p.childNodes[0];
+            }
+        });
+        clipboard.on('success', function(e) {
+            e.clearSelection();
+            e.trigger.textContent = 'Copied';
+            setTimeout(function() {
+                e.trigger.textContent = 'Copy';
+            }, 2000);
+        });
+        clipboard.on('error', function(e) {
+            console.error('Action:', e.action, e);
+            console.error('Trigger:', e.trigger);
+        });
+
+        if (window.DecisionFlowWidget && typeof window.DecisionFlowWidget.initAll === 'function') {
+            window.DecisionFlowWidget.initAll();
+        }
+    };
+</script>
+</head><div id="in-page-channel-node-id-v2" data-channel-name="in_page_channel_wJcCLW" data-channel-owner-id="5f15d604cd6985ffb87e5ea85dffce76"></div>
+<body class="article">
+<div id="header">
+<h1>C# Essentials</h1>
+<div class="details">
+<span id="author" class="author">Graduaat programmeren</span><br>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<h2 id="_wpf" class="discrete">WPF</h2>
+<h3 id="_bucket_list" class="discrete">Bucket List</h3>
+<hr>
+<div id="toc" class="toc">
+<div id="toctitle" class="title">Inhoudsopgave</div>
+<ul class="sectlevel1">
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_1_ui">1. UI</a>
+<ul class="sectlevel2">
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_1_1_startbestanden">1.1. Startbestanden</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_1_2_besturingselementen">1.2. Besturingselementen</a></li>
+</ul>
+</li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_models">2. Models</a>
+<ul class="sectlevel2">
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_1_country">2.1. Country</a>
+<ul class="sectlevel3">
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_1_1_eigenschappen">2.1.1 Eigenschappen</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_1_2_methodes">2.1.2 Methodes</a></li>
+</ul>
+</li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_2_place">2.2 Place</a>
+<ul class="sectlevel3">
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_2_1_eigenschappen">2.2.1 Eigenschappen</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_2_2_methodes">2.2.2 Methodes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_vereisten_applicatielogica">3. Vereisten applicatielogica</a>
+<ul class="sectlevel2">
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_1_opstarten">3.1. Opstarten</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_2_selectionchanged_country_listbox">3.2. SelectionChanged Country-ListBox</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_3_selectionchanged_drop_down_menu">3.3. SelectionChanged Drop-down menu</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_4_selectievakje_aan_of_uitvinken">3.4. Selectievakje aan- of uitvinken</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_5_rate_een_plek">3.5. Rate een plek</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_6_textchanged">3.6. TextChanged</a></li>
+<li><a href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_7_sorteer_ratings">3.7. Sorteer ratings</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Tijdens de vakantieperiode is het altijd leuk om nieuwe plekken te ontdekken en te reizen. Gelukkig zijn er vandaag heel wat mogelijkheden om als student buitenlandervaring op te doen. Zo bestaat er bijvoorbeeld DiscoverEU, een Europees programma dat jongeren de kans geeft om met een gratis treinticket door heel Europa te reizen en nieuwe culturen te ontdekken.</p>
+</div>
+<div class="paragraph">
+<p>Om studenten te helpen hun reisplannen te organiseren, bouw jij in deze opdracht een Bucketlist-app. Met deze applicatie kunnen studenten hun droomlanden bijhouden, bekijken welke plaatsen ze al bezocht hebben, en een rating geven aan een locatie die ze bezocht hebben.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_ui"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_1_ui">1. UI</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>De designers van DVO hebben alvast uitgetekend hoe het finale resultaat er uit moet zien:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./bucketlist-1.png" alt="bucketlist 1">
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_1_startbestanden"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_1_1_startbestanden">1.1. Startbestanden</a></h3>
+<div class="paragraph">
+<p>In dit project heb je al enkele <a href="https://github.com/pxl-grpro-csessentials/10-bucketlist" target="_blank" rel="noopener">startbestanden</a> zitten, namelijk een folder met de naam "images". In deze folder zitten alle afbeeldingen van de bestemmingen van je bucket list. Zie Figuur 2.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./bucketlist-2.png" alt="bucketlist 2">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_2_besturingselementen"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_1_2_besturingselementen">1.2. Besturingselementen</a></h3>
+<div class="imageblock">
+<div class="content">
+<img src="./bucketlist-3.png" alt="bucketlist 3">
+</div>
+</div>
+<div class="paragraph">
+<p>Een collega van jou heeft al een aanzet gedaan om met de XAML te starten, zie Figuur 3. Er ontbreken echter nog enkele besturingselementen en vereisten. Los de volgende vereisten op:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Change request ID</th>
+<th class="tableblock halign-left valign-top">Beschrijving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Het venster zelf mag <strong>niet groter of kleiner</strong> gemaakt worden. Bovendien heeft het de volgende kleur: <strong>PaleGoldenrod</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zorg er voor dat aan de linkerkant van het venster een afbeelding getoond wordt met een <strong>marge van 20</strong> en een <strong>breedte van 260 pixels</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Onder het "To Visit" label zou er een ListBox moeten staan die alle "te bezoeken landen" toont. De ListBox heeft een <strong>breedte van 260 pixels</strong> en een <strong>hoogte van 180 pixels</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Onder de ListBox toon je, zoals te zien in Figuur 1, een <strong>drop down menu</strong> waarin alle toeristische plekken van het geselecteerde land getoond worden. Dit element heeft een <strong>breedte van 260 pixels</strong> en een <strong>hoogte van 30 pixels</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Onder het drop-down-menu komt een selectievakje dat <strong>de tekst "Is Visited"</strong> toont.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zorg er voor dat het tekst-element, genaamd DescriptionTextBlock, de tekst over meerdere regels laat lopen, indien de tekst te lang is.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UI-7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Voeg een tekstveld toe onder het label "Rate place" en een ListBox onder het label "Rated places".</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Voeg zelf nog namen toe of event handlers waar jij acht dat ze nodig zijn.
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_models"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_models">2. Models</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Maak een folder aan in je project <code>Models</code>, zodat alle volgende klasses in de <code>Models</code> namespace van je project terecht komen.</p>
+</div>
+<div class="sect2">
+<h3 id="_2_1_country"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_1_country">2.1. Country</a></h3>
+<div class="sect3">
+<h4 id="_2_1_1_eigenschappen"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_1_1_eigenschappen">2.1.1 Eigenschappen</a></h4>
+<div class="paragraph">
+<p>De klasse Country heeft de volgende eigenschappen</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>een eigenschap Name.</p>
+</li>
+<li>
+<p>een eigenschap Places: een verzameling van Place objecten.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Leid zelf af welke datatypes er gebruikt worden in de klasse op basis van de methode <code>CreateBucketList()</code>.
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_2_1_2_methodes"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_1_2_methodes">2.1.2 Methodes</a></h4>
+<div class="paragraph">
+<p>De klasse Country heeft slechts één methode.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>een nieuwe implementatie voor de ToString() methode: de methode retrouneert de waarde van Name.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_2_place"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_2_place">2.2 Place</a></h3>
+<div class="sect3">
+<h4 id="_2_2_1_eigenschappen"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_2_1_eigenschappen">2.2.1 Eigenschappen</a></h4>
+<div class="ulist">
+<ul>
+<li>
+<p>een eigenschap Name.</p>
+</li>
+<li>
+<p>een eigenschap City.</p>
+</li>
+<li>
+<p>een eigenschap Description.</p>
+</li>
+<li>
+<p>een eigenschap IsVisited.</p>
+</li>
+<li>
+<p>een eigenschap ImageSource.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Leid zelf af welke datatypes er gebruikt worden in de klasse op basis van de methode <code>CreateBucketList()</code>.
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_2_2_2_methodes"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_2_2_2_methodes">2.2.2 Methodes</a></h4>
+<div class="paragraph">
+<p>De klasse Place heeft ook slechts één methode.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ook hier voorzie je een nieuwe implementatie voor de ToString() methode: de methode retrouneert opnieuw de waarde van Name.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_3_vereisten_applicatielogica"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_vereisten_applicatielogica">3. Vereisten applicatielogica</a></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_3_1_opstarten"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_1_opstarten">3.1. Opstarten</a></h3>
+<div class="paragraph">
+<p>Wanneer het venster geladen is roep je de methode <code>CreateBucketList</code> en een methode <code>LoadBucketListInListBox()</code> die je zelf nog aanmaakt.</p>
+</div>
+<div class="paragraph">
+<p>Maak een methode <code>LoadBucketListInListBox()</code>. Deze methode gebruikt de List <code>_bucketList</code> om alle <code>Country objecten in te laden</code> in de ListBox onder het "To Visit" tekst-element.</p>
+</div>
+<div class="paragraph">
+<p>Nadat je alle Country objecten hebt ingeladen in de ListBox, zorg je er voor dat het eerste element in de ListBox geselecteerd is.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_2_selectionchanged_country_listbox"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_2_selectionchanged_country_listbox">3.2. SelectionChanged Country-ListBox</a></h3>
+<div class="paragraph">
+<p>Wanneer je een selectie verandert in de ListBox van landen, dan laad je automatisch alle <code>Place</code> objecten in in het onderstaande drop-down menu. Maak hiervoor gebruik van een methode: <code>LoadComboBoxItemsFromCountry(Country selectedCountry)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Voorzie een methode, genaamd <code>LoadComboBoxItemsFromCountry(Country selectedCountry)</code>, die je oproept om alle <code>Place</code> objecten van de eigenschap <code>Places</code> toe te voegen aan het drop-down menu.</p>
+</div>
+<div class="paragraph">
+<p>Tot slot zorg je er voor dat het eerste <code>Place</code> object geselecteerd is nadat alle <code>Place</code> objecten zijn toegevoegd aan het drop-down menu.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_3_selectionchanged_drop_down_menu"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_3_selectionchanged_drop_down_menu">3.3. SelectionChanged Drop-down menu</a></h3>
+<div class="paragraph">
+<p>Wanneer je een selectie verandert in het drop-down menu van Places, dan laat je automatisch alle informatie zien in de onderstaande tekst-elementen. Maak hiervoor gebruik van een methode: <code>LoadPlace(Place place)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Voorzie een methode, genaamd <code>LoadPlace(Place place)</code>, die je oproept om de volgende eigenschappen toe te wijzen aan de daarbijhorende tekst-elementen: <code>Name</code>, <code>City</code> en <code>Description</code>.</p>
+</div>
+<div class="paragraph">
+<p>Verder vink je het selectievakje aan of uit afhankelijk van de waarde in de <code>IsVisited</code> eigenschap.</p>
+</div>
+<div class="paragraph">
+<p>Tot slot zorg je er voor dat de afbeelding van de plek getoond wordt in het Image element op basis van de <code>ImageSource</code> eigenschap van het <code>Place</code> object.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./bucketlist-4.png" alt="bucketlist 4">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_4_selectievakje_aan_of_uitvinken"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_4_selectievakje_aan_of_uitvinken">3.4. Selectievakje aan- of uitvinken</a></h3>
+<div class="paragraph">
+<p>Zorg er voor dat wanneer de gebruiker het selectievakje aan- of uitvinkt automatisch de eigenschap <code>IsVisited</code> van het geselecteerde <code>Place</code> object in het drop-down menu wordt aangepast naar <code>true</code> (aangevinkt) of <code>false</code> (uitgevinkt).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<strong>Let op:</strong> zorg er voor dat je applicatie deze waarde kan blijven onthouden. Je applicatie moet weten welke plaatsen bezocht zijn en welke niet.
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_5_rate_een_plek"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_5_rate_een_plek">3.5. Rate een plek</a></h3>
+<div class="paragraph">
+<p>Eens je een plek bezocht hebt, dan kan je er een rating aan toekennen. Gebruik een Dictionary, genaamd <code>_placeRatings</code>, die een rating kan opslaan voor elke plek. Elke plek mag slechts één keer voorkomen in je Dictionary. Wanneer een nieuwe rating wordt toegekend aan een bestaande plek, dan overschrijf je de vorige score.</p>
+</div>
+<div class="paragraph">
+<p>Voordat je een rating aanmaakt voor een <code>Place</code> controleer je de volgende voorwaardes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Of het tekstveld (dat je reeds zelf hebt toegevoegd) onder het label "Rate place" ingevuld is met een geheel getal.</p>
+</li>
+<li>
+<p>Of het ingegeven getal een waarde heeft van nul tot en met tien.</p>
+</li>
+<li>
+<p>Of het geselecteerde <code>Place</code>-object een waarde <code>true</code> heeft voor de <code>IsVisited</code> eigenschap.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Indien één van deze voorwaarde faalt, dan verander je de achtergrond kleur van je tekstveld naar rood en maak je geen rating aan.</p>
+</div>
+<div class="paragraph">
+<p>Indien alle voorwaarde voldaan zijn, dan maak je een rating aan en verander je de achtergrond kleur van je tekstveld terug naar wit. Bovendien voeg je je rating ook toe aan de ListBox onder het label "Rated places".</p>
+</div>
+<div class="paragraph">
+<p>Alle ratings die worden getoond in de RatingListBox hebben het formaat: "plekNaam - rating".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_6_textchanged"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_6_textchanged">3.6. TextChanged</a></h3>
+<div class="paragraph">
+<p>Wanneer er een aanpassing wordt gemaakt door de gebruiker, dan moet de achtergrond kleur van het tekstveld onder het "Rate place" label wit worden.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./bucketlist-fout.png" alt="bucketlist fout">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_7_sorteer_ratings"><a class="link" href="https://pxl-grpro.github.io/cs-essentials/Modules/10-WPF/bucketlist#_3_7_sorteer_ratings">3.7. Sorteer ratings</a></h3>
+<div class="paragraph">
+<p>Zorg er voor dat al je ratings die je toevoegd in de ListBox gesorteerd zijn op basis van hun rating: van hoog naar laag.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./bucketlist-sorted.png" alt="bucketlist sorted">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="./highlight.min.js.download"></script>
+<script>
+if (!hljs.initHighlighting.called) {
+  hljs.initHighlighting.called = true
+  ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+}
+</script>
+<footer id="footer">
+    <p id="footer-text">© PXL Digital</p>
+</footer>
+
+</body></html>

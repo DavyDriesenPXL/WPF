@@ -1,0 +1,26 @@
+if (typeof dwr == 'undefined' || dwr.engine == undefined) throw new Error('You must include DWR engine before including this file');
+
+(function() {
+if (dwr.engine._getObject("UserDWRFacade") == undefined) {
+var p;
+
+p = {};
+
+
+
+
+p.isUserFoundInContext = function(callback) {
+return dwr.engine._execute(p._path, 'UserDWRFacade', 'isUserFoundInContext', arguments);
+};
+
+
+
+
+p.initContextFromRequestHeader = function(callback) {
+return dwr.engine._execute(p._path, 'UserDWRFacade', 'initContextFromRequestHeader', arguments);
+};
+
+dwr.engine._setObject("UserDWRFacade", p);
+}
+})();
+

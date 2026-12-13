@@ -1,0 +1,69 @@
+if (typeof dwr == 'undefined' || dwr.engine == undefined) throw new Error('You must include DWR engine before including this file');
+
+(function() {
+if (dwr.engine._getObject("UserDataDWRFacade") == undefined) {
+var p;
+
+p = {};
+
+
+
+
+
+p.getStringTempScope = function(p0, callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'getStringTempScope', arguments);
+};
+
+
+
+
+
+
+p.setStringTempScope = function(p0, p1, callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'setStringTempScope', arguments);
+};
+
+
+
+
+
+p.removeStringTempScope = function(p0, callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'removeStringTempScope', arguments);
+};
+
+
+
+
+
+p.getStringPermScope = function(p0, callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'getStringPermScope', arguments);
+};
+
+
+
+
+
+
+p.setStringPermScope = function(p0, p1, callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'setStringPermScope', arguments);
+};
+
+
+
+
+
+p.removeStringPermScope = function(p0, callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'removeStringPermScope', arguments);
+};
+
+
+
+
+p.initContextFromRequestHeader = function(callback) {
+return dwr.engine._execute(p._path, 'UserDataDWRFacade', 'initContextFromRequestHeader', arguments);
+};
+
+dwr.engine._setObject("UserDataDWRFacade", p);
+}
+})();
+
