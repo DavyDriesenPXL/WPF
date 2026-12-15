@@ -1,0 +1,46 @@
+﻿<Window x:Class="BucketList.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BucketList"
+        mc:Ignorable="d"
+        Title="Bucket List"
+        ResizeMode="NoResize"
+        Background="PaleGoldenrod"
+        Height="500" Width="900">
+    <Grid>
+        <Label Margin="320 20 0 20" HorizontalAlignment="Left"
+               Width="260"
+               VerticalAlignment="Top">
+            To Visit
+        </Label>
+        <TextBlock Name="nameTextBlock"
+            Margin="320,352,356,47">Name</TextBlock>
+        <TextBlock Name="cityTextBlock" 
+            Margin="320,382,356,36">City</TextBlock>
+        <Label Margin="620 20 0 0" 
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top">
+            Rate place
+        </Label>
+        <Button Name="rateButton" Margin="620 100 0 20"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left"
+                Width="240" Height="30" Click="RateButton_Click">
+            Rate Place</Button>
+        <Label Margin="620 180 0 20"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"
+               >
+            Rated places
+        </Label>
+        <ListBox Name="toVisitCountriesListBox" Width="260" Height="180" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,62,0,0" SelectionChanged="toVisitCountriesListBox_SelectionChanged"/>
+        <Image Name="imageImage" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,20" Width="260"/>
+        <ComboBox Name="placesComboBox" Width="260" Height="30" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,264,0,0" SelectionChanged="placesComboBox_SelectionChanged"/>
+        <CheckBox Name="isVisitedCheckBox" Content="Is Visited" Height="20" Width="260" Margin="0,310,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Checked="isVisitedCheckBox_Checked" Unchecked="isVisitedCheckBox_Unchecked"/>
+        <TextBox Name="rateTextBox" Width="240" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,62,40,0" TextChanged="rateTextBox_TextChanged"/>
+        <ListBox Name="ratedPlacesListBox" Width="240" Height="125" Margin="0,217,40,0" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <TextBlock Name="DescriptionTextBlock" Width="260" Height="50" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,412,0,0" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
